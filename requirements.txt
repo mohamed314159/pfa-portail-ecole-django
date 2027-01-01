@@ -1,0 +1,6 @@
+# Genere le 2026-10-18 depuis .venv avant sa suppression (version = 3.12.6)
+# Pour recreer : python -m venv .venv  puis  pip install -r requirements.txt
+asgiref==3.8.1
+Django==5.2
+sqlparse==0.5.3
+tzdata==2025.2

@@ -1,0 +1,47 @@
+{% extends "users/base_auth.html" %}
+{% load i18n static %}
+
+{% block title %}Connexion - Portail EMSI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Connexion au Portail</h2>
+<form method="post" novalidate>
+    {% csrf_token %}
+    
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        {% translate "Vos identifiants sont incorrects. Veuillez réessayer." %}
+    </div>
+    {% endif %}
+    
+    <div class="mb-3">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {% if form.username.errors %}
+        <div class="invalid-feedback d-block">
+            {{ form.username.errors.0 }}
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="mb-3">
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {% if form.password.errors %}
+        <div class="invalid-feedback d-block">
+            {{ form.password.errors.0 }}
+        </div>
+        {% endif %}
+    </div>
+    
+    <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
+        {% translate "Se connecter" %}
+    </button>
+    
+    <div class="text-center">
+        <a href="#" class="text-decoration-none">
+            {% translate "Mot de passe oublié ?" %}
+        </a>
+    </div>
+</form>
+{% endblock %}

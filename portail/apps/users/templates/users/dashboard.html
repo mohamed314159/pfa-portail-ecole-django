@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord - EMSI{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Bienvenue, {{ request.user.get_full_name }}</h2>
+    
+    <div class="alert alert-info mt-3">
+        Vous êtes connecté en tant que <strong>{{ request.user.get_role_display }}</strong>
+    </div>
+    
+    <!-- Contenu spécifique au rôle -->
+    {% if request.user.role == 'student' %}
+        {% include 'users/partials/student_dashboard.html' %}
+    {% elif request.user.role == 'professor' %}
+        {% include 'users/partials/professor_dashboard.html' %}
+    {% endif %}
+</div>
+{% endblock %}
